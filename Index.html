@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Special ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+        @keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+        
+        .page { position: absolute; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .page.active { display: flex; }
+        
+        /* SUPER GLOWING CENTER BOX */
+        .center-box { 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(20px);
+            border-radius: 40px; 
+            padding: 60px 30px; 
+            box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+            text-align: center; 
+            max-width: 600px; 
+            width: 95%;
+            position: relative;
+            border: 4px solid transparent;
+            background: linear-gradient(45deg, rgba(255,255,255,0.95), rgba(255,255,255,0.95)) padding-box,
+                        linear-gradient(45deg, #ff69b4, #ff1493, #ff6b9d, #ff9ff3, #ff69b4) border-box;
+            box-shadow: 
+                0 0 40px rgba(255,105,180,0.7),
+                inset 0 0 40px rgba(255,105,180,0.4),
+                0 25px 80px rgba(0,0,0,0.5);
+            animation: glowPulse 3s ease-in-out infinite alternate;
+            max-height: 90vh; overflow-y: auto;
+        }
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 40px rgba(255,105,180,0.7), inset 0 0 40px rgba(255,105,180,0.4), 0 25px 80px rgba(0,0,0,0.5); transform: scale(1); }
+            100% { box-shadow: 0 0 80px rgba(255,105,180,1), inset 0 0 60px rgba(255,105,180,0.6), 0 40px 100px rgba(0,0,0,0.6); transform: scale(1.03); }
+        }
+        
+        /* COMMON STYLES */
+        .loader, .love-gif { width: 140px; height: 140px; background: linear-gradient(45deg, #ff69b4, #ff1493); border-radius: 50%; margin: 30px auto; position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(255,105,180,0.6); }
+        .loader { border: 10px solid #f3f3f3; border-top: 10px solid #ff69b4; border-radius: 50%; animation: spin 1.5s linear infinite; }
+        .love-gif::before { content: '💖'; font-size: 70px; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: heartbeat 1.5s infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes heartbeat { 0%,100%{transform:translate(-50%,-50%) scale(1);} 50%{transform:translate(-50%,-50%) scale(1.3);} }
+        
+        .title { font-size: 3em; color: #c44569; margin: 25px 0; text-shadow: 3px 3px 15px rgba(0,0,0,0.2); }
+        .subtitle { font-size: 1.7em; color: #666; margin-bottom: 40px; }
+        .next-btn { background: linear-gradient(45deg, #ff69b4, #ff1493); color: white; border: none; padding: 20px 50px; font-size: 1.3em; border-radius: 50px; cursor: pointer; transition: all 0.3s; box-shadow: 0 15px 40px rgba(255,105,180,0.5); margin-top: 25px; }
+        .next-btn:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(255,105,180,0.7); }
+        
+        /* NEW GF TARIFF PAGE STYLES */
+        .tariff-container { display: flex; flex-direction: column; gap: 25px; padding: 20px 0; }
+        .tariff-box { 
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7)); 
+            border-radius: 25px; padding: 25px; display: flex; align-items: center; gap: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2); transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .tariff-box::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,105,180,0.1), transparent);
+            transform: rotate(45deg); transition: all 0.6s;
+        }
+        .tariff-box:hover::before { animation: shimmer 1.5s infinite; }
+        @keyframes shimmer { 0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); } 100% { transform: translateX(100%) translateY(100%) rotate(45deg); } }
+        .tariff-box:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(255,105,180,0.4); }
+        
+        .tariff-gif { width: 120px; height: 120px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); flex-shrink: 0; }
+        .tariff-text { flex: 1; text-align: left; }
+        .tariff-text h3 { color: #c44569; font-size: 1.5em; margin-bottom: 10px; }
+        .tariff-text p { color: #666; line-height: 1.6; font-size: 1.1em; }
+        
+        /* OTHER PAGES */
+        .songs-container { max-height: 450px; overflow-y: auto; width: 100%; margin: 30px 0; }
+        .song-item { background: rgba(255,255,255,0.8); border-radius: 20px; padding: 25px; margin: 20px 0; display: flex; align-items: center; cursor: pointer; transition: all 0.4s; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .song-item:hover { transform: translateX(15px); background: rgba(255,105,180,0.25); }
+        .song-item.active { background: linear-gradient(45deg, #ff69b4, #ff1493); color: white; }
+        .song-img { width: 70px; height: 70px; border-radius: 15px; background: linear-gradient(45deg, #ff9ff3, #ff6b9d); margin-right: 25px; display: flex; align-items: center; justify-content: center; font-size: 1.5em; }
+        .love-line { font-size: 2em; color: #c44569; margin: 30px 0; line-height: 1.7; font-style: italic; text-shadow: 1px 1px 5px rgba(0,0,0,0.1); }
+        .letter { background: linear-gradient(135deg, #ffeaa7, #fab1a0); border-radius: 25px; padding: 50px; max-width: 550px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .letter-title { font-size: 2.5em; color: #d63031; margin-bottom: 30px; text-align: center; text-shadow: 2px 2px 10px rgba(0,0,0,0.2); }
+        .letter-text { font-size: 1.4em; line-height: 1.9; color: #2d3436; text-align: justify; }
+        
+        /* Hearts & QR */
+        .heart { position: fixed; width: 30px; height: 30px; background: #ff69b4; transform: rotate(45deg); z-index: 1000; pointer-events: none; }
+        .heart::before, .heart::after { content: ''; position: absolute; width: 30px; height: 30px; background: #ff69b4; border-radius: 50%; }
+        .heart::before { top: -15px; left: 0; transform: rotate(-90deg); }
+        .heart::after { bottom: -15px; right: 0; transform: rotate(90deg); }
+        @keyframes floatUp { 0% { transform: translateY(100vh) rotate(45deg) scale(0); opacity: 1; } 100% { transform: translateY(-100px) rotate(45deg) scale(1); opacity: 0; } }
+        #qrModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; }
+        #qrModal.show { display: flex; }
+        .qr-box { background: white; padding: 40px; border-radius: 30px; text-align: center; box-shadow: 0 30px 100px rgba(0,0,0,0.8); max-width: 350px; }
+        #qrCanvas { border: 5px solid #ff69b4; border-radius: 20px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Loading -->
+    <div class="page active" id="page1">
+        <div class="center-box">
+            <div class="love-gif"></div>
+            <div class="loader"></div>
+            <div class="title">Loading Love...</div>
+        </div>
+    </div>
+    
+    <!-- Page 2: Happy Valentine -->
+    <div class="page" id="page2">
+        <div class="center-box">
+            <div class="love-gif"></div>
+            <div class="title">Happy Valentine's Day</div>
+            <div class="subtitle">My Special One ❤️</div>
+            <button class="next-btn" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+    
+    <!-- Page 3: Songs -->
+    <div class="page" id="page3">
+        <div class="center-box">
+            <div class="title">Our Love Songs</div>
+            <div class="songs-container">
+                <div class="song-item active" onclick="playSong(0)">
+                    <div class="song-img">💖</div>
+                    <div class="song-info">
+                        <h4>Dil Tu Jaan Tu - Gurnazar</h4>
+                        <p>मेरे जीण दी वजह तू 💕</p>
+                    </div>
+                </div>
+                <div class="song-item" onclick="playSong(1)">
+                    <div class="song-img">❤️</div>
+                    <div class="song-info">
+                        <h4>Tu Hain Toh - Mr & Mrs Mahi</h4>
+                        <p>तू है तो दिल धड़कता है 🌹</p>
+                    </div>
+                </div>
+                <div class="song-item" onclick="playSong(2)">
+                    <div class="song-img">🌹</div>
+                    <div class="song-info">
+                        <h4>Gulab - Karan Randhawa</h4>
+                        <p>गुलाब जिसने दिल मांगा 💌</p>
+                    </div>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+    
+    <!-- Page 4: Love Lines -->
+    <div class="page" id="page4">
+        <div class="center-box">
+            <div class="title">Love Lines for You</div>
+            <div class="love-line">तेरी बातों में भी तेरा नाम है 💕</div>
+            <div class="love-line">तू है मेरी दुनिया, मेरा जहाँ 💖</div>
+            <div class="love-line">हर पल तेरे इश्क में जीते हैं हम ❤️</div>
+            <button class="next-btn" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+    
+    <!-- 🔥 NEW PAGE 5: GF TARIFF (4 SCROLLING BOXES) -->
+    <div class="page" id="page5">
+        <div class="center-box">
+            <div class="title">My Beautiful Love 💖</div>
+            <div class="tariff-container">
+                <div class="tariff-box">
+                    <div class="tariff-gif" style="background: linear-gradient(45deg, #ff9ff3, #f368e0); display:flex; align-items:center; justify-content:center; font-size:2em;">😍</div>
+                    <div class="tariff-text">
+                        <h3>Your Smile ✨</h3>
+                        <p>Your smile lights up my darkest days. It's the most beautiful thing I've ever seen, brighter than a thousand stars combined.</p>
+                    </div>
+                </div>
+                <div class="tariff-box">
+                    <div class="tariff-gif" style="background: linear-gradient(45deg, #ff6b9d, #ff1493); display:flex; align-items:center; justify-content:center; font-size:2em;">💃</div>
+                    <div class="tariff-text">
+                        <h3>Your Grace 💃</h3>
+                        <p>The way you move, the way you carry yourself - pure elegance. You're a walking masterpiece, my forever muse.</p>
+                    </div>
+                </div>
+                <div class="tariff-box">
+                    <div class="tariff-gif" style="background: linear-gradient(45deg, #ff9ff3, #a55eea); display:flex; align-items:center; justify-content:center; font-size:2em;">👗</div>
+                    <div class="tariff-text">
+                        <h3>Your Style 👗</h3>
+                        <p>Every outfit you wear becomes fashion. You make everything look beautiful because you wear it with such confidence.</p>
+                    </div>
+                </div>
+                <div class="tariff-box">
+                    <div class="tariff-gif" style="background: linear-gradient(45deg, #ff6b9d, #c44569); display:flex; align-items:center; justify-content:center; font-size:2em;">🌺</div>
+                    <div class="tariff-text">
+                        <h3>Your Beauty 🌺</h3>
+                        <p>You're not just beautiful, you're a rare kind of beauty that touches the soul. My heart beats only for you.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+    
+    <!-- Page 6: Love Letter + QR (Ab page6) -->
+    <div class="page" id="page6">
+        <div class="center-box">
+            <div class="letter">
+                <div class="letter-title">My Love Letter 💌</div>
+                <div class="letter-text">
+                    तेरी एक मुस्कान से मेरी दुनिया रंगीन हो जाती है। तू मेरी वो खुशी है जो हर गम को भुला देती है। 
+                    तेरे बिना ये जिंदगी अधूरी सी लगती है। तू मेरी वो Valentine है जो हमेशा मेरे दिल में बस्ती रहेगी।
+                    <br><br>तेरे लिए ये छोटा सा letter, हमेशा खुश रहना मेरी जान! ❤️
+                </div>
+            </div>
+         
+        </div>
+    </div>
+
+    <!-- YouTube Players & QR Modal - Same as before -->
+    <div id="yt-player-0" style="position:fixed; top:-9999px; left:-9999px;"></div>
+    <div id="yt-player-1" style="position:fixed; top:-9999px; left:-9999px;"></div>
+    <div id="yt-player-2" style="position:fixed; top:-9999px; left:-9999px;"></div>
+    <div id="qrModal">
+        <div class="qr-box">
+            <h2>Scan & Share Your Love! 💕</h2>
+            <canvas id="qrCanvas" width="250" height="250"></canvas>
+            <p>Is QR code ko scan karo, webpage khul jayega!</p>
+            <button class="next-btn" onclick="downloadQR()">Download QR</button>
+            <button class="next-btn" onclick="hideQR()" style="background: #666;">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let currentPage = 1;
+        let ytPlayers = [];
+        const songConfig = [
+            { name: "Dil Tu Jaan Tu", ytId: "2LzK1fMQfnk", desc: "मेरे जीण दी वजह तू 💖" },
+            { name: "Tu Hain Toh", ytId: "4R2WjSSPkBU", desc: "तू है तो दिल धड़कता है ❤️" },
+            { name: "Gulab", ytId: "B4wDwdtq7mc", desc: "गुलाब जिसने दिल मांगा 🌹" }
+        ];
+        
+        function onYouTubeIframeAPIReady() {
+            songConfig.forEach((song, index) => {
+                ytPlayers[index] = new YT.Player(`yt-player-${index}`, {
+                    height: '1', width: '1', videoId: song.ytId,
+                    playerVars: { 'playsinline': 1, 'controls': 0, 'showinfo': 0, 'rel': 0 },
+                    events: { 'onReady': function(event) { console.log(`Song ${index} ready`); } }
+                });
+            });
+        }
+        
+        setTimeout(() => { document.getElementById('page1').classList.remove('active'); document.getElementById('page2').classList.add('active'); currentPage = 2; }, 4500);
+        
+        function nextPage() {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage++;
+            if (currentPage <= 6) document.getElementById(`page${currentPage}`).classList.add('active');
+        }
+        
+        function playSong(index) {
+            const items = document.querySelectorAll('.song-item');
+            items.forEach((item, i) => item.classList.toggle('active', i === index));
+            ytPlayers.forEach((player, i) => { if (i !== index && player) player.pauseVideo(); });
+            if (ytPlayers[index]) ytPlayers[index].playVideo();
+        }
+        
+        function showQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const url = window.location.href;
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(canvas, { text: url, width: 250, height: 250, colorDark: "#ff1493", colorLight: "#ffffff" });
+            }
+            document.getElementById('qrModal').classList.add('show');
+        }
+        function hideQR() { document.getElementById('qrModal').classList.remove('show'); }
+        function downloadQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const link = document.createElement('a'); link.download = 'valentine-qr.png'; link.href = canvas.toDataURL(); link.click();
+        }
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart'; heart.style.left = Math.random() * 100 + 'vw'; heart.style.animation = 'floatUp 4s linear forwards';
+            document.body.appendChild(heart); setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 700);
+    </script>
+</body>
+</html>
